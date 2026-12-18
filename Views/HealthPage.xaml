@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:app_fil_rouge"
+             x:Class="app_fil_rouge.HealthPage"
+             Title="IMC &amp; zones d'effort"
+             BackgroundColor="{StaticResource PageBackground}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- En-tête (même style que le catalogue) -->
+        <Grid Grid.Row="0" Padding="20,16" HeightRequest="64" BackgroundColor="White">
+            <Label Text="IMC &amp; zones d'effort" Style="{StaticResource PageTitle}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- ===== Saisie ===== -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Vos mesures" Style="{StaticResource SectionTitle}" />
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Poids (kg)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                                <Border Style="{StaticResource InputFrame}">
+                                    <Entry x:Name="WeightEntry" Placeholder="70" Keyboard="Numeric"
+                                           TextColor="Black" PlaceholderColor="#9CA3AF" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Taille (cm)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                                <Border Style="{StaticResource InputFrame}">
+                                    <Entry x:Name="HeightEntry" Placeholder="175" Keyboard="Numeric"
+                                           TextColor="Black" PlaceholderColor="#9CA3AF" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="4">
+                                <Label Text="Âge (ans)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                                <Border Style="{StaticResource InputFrame}">
+                                    <Entry x:Name="AgeEntry" Placeholder="25" Keyboard="Numeric"
+                                           TextColor="Black" PlaceholderColor="#9CA3AF" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label x:Name="ErrorLabel" Style="{StaticResource ErrorLabel}" />
+
+                        <Button Text="Calculer" Style="{StaticResource PrimaryButton}"
+                                Clicked="OnCalculateClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== Résultats (masqués tant que rien n'est calculé) ===== -->
+                <VerticalStackLayout x:Name="ResultsPanel" Spacing="16" IsVisible="False">
+
+                    <!-- IMC -->
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Indice de masse corporelle" Style="{StaticResource SectionTitle}" />
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Label x:Name="BmiValueLabel" FontSize="40" FontAttributes="Bold"
+                                       TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                                <Border x:Name="BmiCategoryBadge" Grid.Column="1" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14" Padding="14,6"
+                                        VerticalOptions="Center">
+                                    <Label x:Name="BmiCategoryLabel" FontSize="14" FontAttributes="Bold"
+                                           TextColor="White" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Échelle colorée : la catégorie courante est mise en avant -->
+                            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="4">
+                                <VerticalStackLayout x:Name="ScaleUnder" Grid.Column="0" Spacing="4">
+                                    <BoxView Color="#3B82F6" HeightRequest="10" CornerRadius="5" />
+                                    <Label Text="Maigreur&#10;&lt; 18.5" FontSize="10" HorizontalTextAlignment="Center"
+                                           TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout x:Name="ScaleNormal" Grid.Column="1" Spacing="4">
+                                    <BoxView Color="#22C55E" HeightRequest="10" CornerRadius="5" />
+                                    <Label Text="Normal&#10;18.5 – 25" FontSize="10" HorizontalTextAlignment="Center"
+                                           TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout x:Name="ScaleOver" Grid.Column="2" Spacing="4">
+                                    <BoxView Color="#F59E0B" HeightRequest="10" CornerRadius="5" />
+                                    <Label Text="Surpoids&#10;25 – 30" FontSize="10" HorizontalTextAlignment="Center"
+                                           TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout x:Name="ScaleObese" Grid.Column="3" Spacing="4">
+                                    <BoxView Color="#EF4444" HeightRequest="10" CornerRadius="5" />
+                                    <Label Text="Obésité&#10;≥ 30" FontSize="10" HorizontalTextAlignment="Center"
+                                           TextColor="{StaticResource TextMuted}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- FC max + zones -->
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Zones d'effort" Style="{StaticResource SectionTitle}"
+                                       VerticalOptions="Center" />
+                                <Label x:Name="MaxHeartRateLabel" Grid.Column="1" FontSize="13"
+                                       FontAttributes="Bold" TextColor="#EF4444" VerticalOptions="Center" />
+                            </Grid>
+                            <Label Text="FC max = 220 − âge" FontSize="11" TextColor="{StaticResource TextLight}" />
+
+                            <VerticalStackLayout x:Name="ZonesList" Spacing="8">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="local:ZoneDisplay">
+                                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                                                BackgroundColor="{Binding LightColor}" Padding="12,10">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                                <BoxView Color="{Binding Color}" WidthRequest="6"
+                                                         CornerRadius="3" VerticalOptions="Fill" />
+                                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold"
+                                                           TextColor="#111827" />
+                                                    <Label Text="{Binding PercentText}" FontSize="11"
+                                                           TextColor="#4B5563" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="2" Text="{Binding BpmText}" FontSize="15"
+                                                       FontAttributes="Bold" TextColor="#111827"
+                                                       VerticalOptions="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

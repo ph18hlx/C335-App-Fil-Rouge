@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Les 4 statistiques de fin de séance, réutilisées par les deux écrans de résumé -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="app_fil_rouge.Controls.SessionSummaryView">
+
+    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+        <!-- 1. Temps total -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource StatTile}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="⏱ Temps total" Style="{StaticResource StatTitle}" />
+                <Label x:Name="DurationLabel" Text="00:00" Style="{StaticResource StatValue}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- 4. % de réussite -->
+        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource StatTile}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="🎯 Réussite" Style="{StaticResource StatTitle}" />
+                <Label x:Name="SuccessPercentLabel" Text="0 %" Style="{StaticResource StatValue}" />
+                <ProgressBar x:Name="SuccessBar" ProgressColor="#22C55E" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- 3. Réussis du premier coup -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource StatTile}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="✅ Du premier coup" Style="{StaticResource StatTitle}" />
+                <Label x:Name="FirstTryLabel" Text="0 / 0" Style="{StaticResource StatValue}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- 2. Exercice le plus difficile -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource StatTile}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="🔥 Le plus difficile" Style="{StaticResource StatTitle}" />
+                <Label x:Name="HardestLabel" Text="Aucun" FontSize="16" FontAttributes="Bold"
+                       TextColor="#111827" LineBreakMode="WordWrap" />
+                <Label x:Name="HardestCountLabel" FontSize="11" TextColor="#6B7280" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentView>

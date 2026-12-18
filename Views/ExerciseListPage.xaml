@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:app_fil_rouge.Models"
+             xmlns:controls="clr-namespace:app_fil_rouge.Controls"
+             x:Class="app_fil_rouge.ExerciseListPage"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False"
+             SizeChanged="OnPageSizeChanged">
+
+    <ContentPage.Resources>
+        <controls:DifficultyToColorConverter x:Key="DifficultyColor" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- ===== En-tête ===== -->
+        <Grid Grid.Row="0" Padding="20,16" HeightRequest="64">
+            <Label Text="MyWellness" Style="{StaticResource PageTitle}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+            <Border HorizontalOptions="End" VerticalOptions="Center"
+                    WidthRequest="40" HeightRequest="40" Stroke="#C7D2FE" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12" BackgroundColor="#F5F7FF"
+                    SemanticProperties.Description="Ajouter un exercice">
+                <Label Text="+" FontSize="24" TextColor="#4263EB"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <!-- ===== Recherche, filtre, démarrage : disposition adaptée dans le code (portrait / large) ===== -->
+        <Grid x:Name="ControlsGrid" Grid.Row="1" Padding="20,0,20,8" RowSpacing="12" ColumnSpacing="12">
+            <!-- Barre de recherche : nom OU consigne -->
+            <Border x:Name="SearchBox" Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 14"
+                    BackgroundColor="White" Padding="0" HeightRequest="48">
+                <SearchBar x:Name="SearchEntry"
+                           Placeholder="Rechercher un exercice"
+                           PlaceholderColor="#6B7280"
+                           TextColor="Black"
+                           BackgroundColor="Transparent"
+                           FontSize="14"
+                           VerticalOptions="Center"
+                           TextChanged="OnSearchTextChanged" />
+            </Border>
+
+            <!-- Filtre par type (se combine avec la recherche) -->
+            <Border x:Name="FilterBox" BackgroundColor="#F1F3F5" Stroke="#E5E7EB" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12" Padding="4">
+                <Grid ColumnDefinitions="*,*,*" HeightRequest="38">
+                    <Border x:Name="SegAll" Grid.Column="0" BackgroundColor="White"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 9">
+                        <Label x:Name="LblAll" Text="Tous" TextColor="#4263EB" FontAttributes="Bold"
+                               FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFilterTapped" CommandParameter="Tous" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="SegStrength" Grid.Column="1" BackgroundColor="Transparent"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 9">
+                        <Label x:Name="LblStrength" Text="Renforcement" TextColor="#4B5563"
+                               FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFilterTapped" CommandParameter="Renforcement" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="SegStretch" Grid.Column="2" BackgroundColor="Transparent"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 9">
+                        <Label x:Name="LblStretch" Text="Stretching" TextColor="#4B5563"
+                               FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFilterTapped" CommandParameter="Stretching" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Boutons de démarrage -->
+            <Grid x:Name="ButtonsBox" ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Démarrer une séance" FontSize="12"
+                        Style="{StaticResource PrimaryButton}" HeightRequest="48"
+                        Clicked="OnStartWorkoutClicked" />
+                <Button Grid.Column="1" Text="Démarrer les étirements" FontSize="12"
+                        Style="{StaticResource SecondaryButton}" HeightRequest="48"
+                        Clicked="OnStartStretchClicked" />
+            </Grid>
+        </Grid>
+
+        <Label x:Name="CountLabel" Grid.Row="2" Margin="20,0,20,6" FontSize="12" TextColor="#6B7280" />
+
+        <!-- ===== Liste (CollectionView) ===== -->
+        <CollectionView x:Name="ExerciseCollection" Grid.Row="3"
+                        SelectionMode="None" Margin="20,0">
+
+            <!-- Span modifié dans le code selon la largeur (1 colonne téléphone, 2-3 tablette/paysage) -->
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout x:Name="ListLayout" Orientation="Vertical" Span="1"
+                                 VerticalItemSpacing="10" HorizontalItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <!-- État vide : "aucun exercice" OU "aucun résultat" (texte défini dans le code) -->
+            <CollectionView.EmptyView>
+                <ContentView>
+                    <Label x:Name="EmptyLabel" Margin="0,30,0,0"
+                           HorizontalTextAlignment="Center" TextColor="#6B7280" FontSize="14" />
+                </ContentView>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Exercise">
+                    <Border Stroke="#E5E7EB" StrokeThickness="1" StrokeShape="RoundRectangle 14"
+                            BackgroundColor="White" Padding="16,18">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnExerciseTapped" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold"
+                                       TextColor="Black" LineBreakMode="WordWrap" />
+                                <Label Text="{Binding Muscles}" FontSize="11" TextColor="#4B5563" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="8"
+                                                 HorizontalOptions="End" VerticalOptions="Center">
+                                <Border Stroke="#D1D5DB" StrokeThickness="1" StrokeShape="RoundRectangle 12"
+                                        Padding="10,3" HorizontalOptions="End" BackgroundColor="#FAFAFA">
+                                    <Label Text="{Binding Type}" FontSize="10" TextColor="#374151" />
+                                </Border>
+                                <HorizontalStackLayout Spacing="6" HorizontalOptions="End">
+                                    <BoxView Color="{Binding Difficulty, Converter={StaticResource DifficultyColor}}"
+                                             WidthRequest="8" HeightRequest="8"
+                                             CornerRadius="4" VerticalOptions="Center" />
+                                    <Label Text="{Binding Difficulty}" FontSize="10" TextColor="#374151" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2" Text="›" FontSize="24" TextColor="#9CA3AF"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="20" Color="Transparent" />
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>

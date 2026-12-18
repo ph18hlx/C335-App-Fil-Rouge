@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Projet de tests unitaires xUnit.
+    Un projet .NET "classique" ne peut pas référencer directement le projet MAUI
+    (cibles Android/iOS...). On inclut donc ici, par lien, les fichiers de logique
+    qui n'ont AUCUNE dépendance à l'interface : Models/Exercise.cs et Logic/*.cs.
+    Lancer les tests : Visual Studio > Test > Explorateur de tests, ou `dotnet test` dans ce dossier.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>app_fil_rouge.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Code de l'application testé (fichiers liés, pas copiés) -->
+  <ItemGroup>
+    <Compile Include="..\Models\Exercise.cs" Link="App\Models\Exercise.cs" />
+    <Compile Include="..\Logic\*.cs" Link="App\Logic\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

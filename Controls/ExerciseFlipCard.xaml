@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Carte réutilisée par les écrans Séance et Stretching : recto = nom, verso = consigne -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="app_fil_rouge.Controls.ExerciseFlipCard">
+
+    <Border x:Name="CardBorder"
+            MinimumHeightRequest="170"
+            BackgroundColor="White"
+            Stroke="#C7D2FE" StrokeThickness="1.5"
+            StrokeShape="RoundRectangle 22"
+            Padding="24">
+        <Border.Shadow>
+            <Shadow Brush="#334263EB" Offset="0,6" Radius="16" Opacity="0.25" />
+        </Border.Shadow>
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnCardTapped" />
+        </Border.GestureRecognizers>
+
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+            <!-- Petit libellé en haut : "EXERCICE" ou "CONSIGNE" -->
+            <Label x:Name="SideLabel" Grid.Row="0" Text="EXERCICE"
+                   FontSize="11" FontAttributes="Bold" CharacterSpacing="2"
+                   TextColor="#4263EB" HorizontalOptions="Center" />
+
+            <VerticalStackLayout Grid.Row="1" Spacing="10" VerticalOptions="Center">
+                <Label x:Name="MainLabel" FontSize="26" FontAttributes="Bold"
+                       TextColor="#111827" HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+                <Label x:Name="DetailLabel" FontSize="13"
+                       TextColor="#4B5563" HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+
+            <Label x:Name="HintLabel" Grid.Row="2" Text="👆 Touchez pour voir la consigne"
+                   FontSize="12" TextColor="#6B7280" HorizontalOptions="Center" />
+        </Grid>
+    </Border>
+</ContentView>

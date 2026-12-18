@@ -1,14 +1,29 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="app_fil_rouge.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:app_fil_rouge"
-    Title="app_fil_rouge">
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:app_fil_rouge"
+       x:Class="app_fil_rouge.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="White"
+       Shell.TabBarBackgroundColor="White"
+       Shell.TabBarForegroundColor="#4263EB"
+       Shell.TabBarTitleColor="#4263EB"
+       Shell.TabBarUnselectedColor="#9CA3AF">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- Barre d'onglets du bas : Catalogue | IMC -->
+    <TabBar>
+        <ShellContent Title="Catalogue" Route="list"
+                      ContentTemplate="{DataTemplate local:ExerciseListPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="□" Color="#4263EB" Size="20" />
+            </ShellContent.Icon>
+        </ShellContent>
 
+        <ShellContent Title="IMC" Route="health"
+                      ContentTemplate="{DataTemplate local:HealthPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="♡" Color="#9CA3AF" Size="20" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
 </Shell>

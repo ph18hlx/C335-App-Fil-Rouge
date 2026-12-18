@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Formulaire partagé : ajout (sans paramètre) ou édition (?exerciseId=…) -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="app_fil_rouge.ExerciseFormPage"
+             Title="Ajouter un exercice"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="18">
+
+                <!-- Preuve de réception du paramètre de navigation -->
+                <Label x:Name="ModeLabel" FontSize="12" TextColor="{StaticResource TextLight}" />
+
+                <!-- Nom -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Nom *" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputFrame}">
+                        <Entry x:Name="NameEntry" Placeholder="Ex. Squats"
+                               TextColor="Black" PlaceholderColor="#9CA3AF"
+                               TextChanged="OnTextChanged" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="NameError" Style="{StaticResource ErrorLabel}" />
+                        <Label x:Name="NameCounter" Grid.Column="1" Text="0 / 255"
+                               Style="{StaticResource CounterLabel}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Consigne -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Consigne *" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputFrame}">
+                        <Editor x:Name="InstructionEditor" Placeholder="Comment réaliser l'exercice ?"
+                                TextColor="Black" PlaceholderColor="#9CA3AF"
+                                AutoSize="TextChanges" MinimumHeightRequest="110"
+                                TextChanged="OnTextChanged" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="InstructionError" Style="{StaticResource ErrorLabel}" />
+                        <Label x:Name="InstructionCounter" Grid.Column="1" Text="0 / 255"
+                               Style="{StaticResource CounterLabel}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Muscles (facultatif) -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Muscles travaillés" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputFrame}">
+                        <Entry x:Name="MusclesEntry" Placeholder="Ex. Jambes · Fessiers"
+                               TextColor="Black" PlaceholderColor="#9CA3AF"
+                               TextChanged="OnTextChanged" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="MusclesError" Style="{StaticResource ErrorLabel}" />
+                        <Label x:Name="MusclesCounter" Grid.Column="1" Text="0 / 255"
+                               Style="{StaticResource CounterLabel}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Type + difficulté côte à côte -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="6">
+                        <Label Text="Type" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFrame}">
+                            <Picker x:Name="TypePicker" Title="Type" TextColor="Black" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Difficulté" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFrame}">
+                            <Picker x:Name="DifficultyPicker" Title="Difficulté" TextColor="Black" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="* champs obligatoires, 255 caractères maximum"
+                       FontSize="11" TextColor="{StaticResource TextLight}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="20,10,20,20"
+              BackgroundColor="{StaticResource PageBackground}">
+            <Button Grid.Column="0" Text="Annuler" Style="{StaticResource SecondaryButton}"
+                    Clicked="OnCancelClicked" />
+            <Button Grid.Column="1" Text="Enregistrer" Style="{StaticResource PrimaryButton}"
+                    Clicked="OnSaveClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

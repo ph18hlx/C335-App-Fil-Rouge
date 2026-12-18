@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:app_fil_rouge.Controls"
+             x:Class="app_fil_rouge.WorkoutSummaryPage"
+             Title="Résumé de la séance"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Label Text="🎉" FontSize="48" HorizontalOptions="Center" />
+            <Label Text="Séance terminée !" FontSize="24" FontAttributes="Bold"
+                   TextColor="{StaticResource TextDark}" HorizontalOptions="Center" />
+            <Label x:Name="MessageLabel" FontSize="14" TextColor="{StaticResource TextMuted}"
+                   HorizontalTextAlignment="Center" />
+
+            <controls:SessionSummaryView x:Name="SummaryView" />
+
+            <Button Text="Nouvelle séance" Style="{StaticResource PrimaryButton}"
+                    Clicked="OnRestartClicked" />
+            <Button Text="Retour au catalogue" Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
